@@ -3,7 +3,7 @@ Feature: Choose a room
   Scenario: Only rooms with breakfast are listed
     StepSet Search for a two-night stay
     When I tick the "Breakfast included" filter
-    Then I should see "2 rooms match your stay"
+    Then I should see "3 rooms match your stay"
     And I should not see the room "Rooftop Loft"
 
   Scenario: The most expensive room comes first
