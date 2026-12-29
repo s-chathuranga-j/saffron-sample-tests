@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "feature": "features/search.saffron",
+  "scenario": "A search without dates is refused",
+  "recordedAt": "2026-12-29T22:37:35.768Z",
+  "recordedBy": "agent",
+  "steps": [
+    {
+      "gherkin": "I am on the home page",
+      "keyword": "Given",
+      "kind": "action",
+      "actions": [
+        {
+          "action": "goto",
+          "url": "/",
+          "pageFingerprint": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "gherkin": "I click the \"Search available rooms\" button",
+      "keyword": "When",
+      "kind": "action",
+      "actions": [
+        {
+          "action": "click",
+          "target": {
+            "fallbackSelectors": [
+              "[data-test-id=\"search-submit-button\"]"
+            ]
+          },
+          "pageFingerprint": "sha256:4fc103455fcfeb3e9487b246b1efa992db1d9a443500948145e23ee9e9ba0a14"
+        }
+      ]
+    },
+    {
+      "gherkin": "I should see \"Choose a check-out date after your check-in date.\"",
+      "keyword": "Then",
+      "kind": "assertion",
+      "actions": [
+        {
+          "action": "expectText",
+          "target": {
+            "role": "alert"
+          },
+          "value": "Choose a check-out date after your check-in date."
+        }
+      ]
+    }
+  ]
+}

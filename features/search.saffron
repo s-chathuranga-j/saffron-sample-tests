@@ -1,0 +1,11 @@
+Feature: Search for a room
+
+  Scenario: A search without dates is refused
+    Given I am on the home page
+    When I click the "Search available rooms" button
+    Then I should see "Choose a check-out date after your check-in date."
+
+  Scenario: A two-night stay lists the rooms
+    StepSet Search for a two-night stay
+    Then I should see "4 rooms match your stay"
+    And I should see "2 nights · 2 guests"

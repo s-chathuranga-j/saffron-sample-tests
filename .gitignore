@@ -1,0 +1,10 @@
+.saffron/reports/
+.saffron/artifacts/
+.saffron/ci/
+.saffron/backups/
+.saffron/context/
+.saffron/plan-shots/
+.saffron/**/*.partial
+.saffron/**/*.lock
+.env
+node_modules/

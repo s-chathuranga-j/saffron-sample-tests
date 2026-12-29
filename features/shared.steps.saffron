@@ -1,0 +1,9 @@
+Feature: Shared steps
+
+StepSet: Search for a two-night stay
+    Given I am on the home page
+    When I open the check-in calendar
+    And I choose the day 7 days from today as the check-in date
+    And I choose the day 9 days from today as the check-out date
+    And I click the "Search available rooms" button
+    Then I should see the heading "Choose your room"

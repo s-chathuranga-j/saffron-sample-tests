@@ -1,0 +1,12 @@
+{
+  "name": "saffron-sample-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sample end-to-end tests in plain language, run by Saffron",
+  "scripts": {
+    "test": "saffron run --no-agent --strict"
+  },
+  "devDependencies": {
+    "saffron-ai": "^1.8.8"
+  }
+}

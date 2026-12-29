@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "feature": "features/rooms.saffron",
+  "scenario": "Only rooms with breakfast are listed",
+  "recordedAt": "2026-12-29T22:36:54.011Z",
+  "recordedBy": "agent",
+  "steps": [
+    {
+      "gherkin": "I am on the home page",
+      "keyword": "Given",
+      "kind": "action",
+      "fromStepSet": "Search for a two-night stay",
+      "actions": [
+        {
+          "action": "goto",
+          "url": "/",
+          "pageFingerprint": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "gherkin": "I open the check-in calendar",
+      "keyword": "When",
+      "kind": "action",
+      "fromStepSet": "Search for a two-night stay",
+      "actions": [
+        {
+          "action": "click",
+          "target": {
+            "fallbackSelectors": [
+              "[data-test-id=\"search-checkin-button\"]"
+            ]
+          },
+          "pageFingerprint": "sha256:fe363659c1829d1224a6cbe6a0a5756d469e941bc8c5bc68e2bcb71898417ab5"
+        }
+      ]
+    },
+    {
+      "gherkin": "I choose the day 7 days from today as the check-in date",
+      "keyword": "And",
+      "kind": "action",
+      "fromStepSet": "Search for a two-night stay",
+      "actions": [
+        {
+          "action": "click",
+          "target": {
+            "fallbackSelectors": [
+              "[data-test-id=\"search-checkin-day-{date+7}\"]"
+            ]
+          },
+          "pageFingerprint": "sha256:da0c987d51b0f9f78469099e6142d3da4237d0b43eba397995a952a8f43e6a59"
+        }
+      ]
+    },
+    {
+      "gherkin": "I choose the day 9 days from today as the check-out date",
+      "keyword": "And",
+      "kind": "action",
+      "fromStepSet": "Search for a two-night stay",
+      "actions": [
+        {
+          "action": "click",
+          "target": {
+            "fallbackSelectors": [
+              "[data-test-id=\"search-checkout-day-{date+9}\"]"
+            ]
+          },
+          "pageFingerprint": "sha256:6f1a3454ba18fcc440b60082b42fbc338a1c761e744c4cff2d23325f56612aa2"
+        }
+      ]
+    },
+    {
+      "gherkin": "I click the \"Search available rooms\" button",
+      "keyword": "And",
+      "kind": "action",
+      "fromStepSet": "Search for a two-night stay",
+      "actions": [
+        {
+          "action": "click",
+          "target": {
+            "fallbackSelectors": [
+              "[data-test-id=\"search-submit-button\"]"
+            ]
+          },
+          "pageFingerprint": "sha256:4fc103455fcfeb3e9487b246b1efa992db1d9a443500948145e23ee9e9ba0a14"
+        }
+      ]
+    },
+    {
+      "gherkin": "I should see the heading \"Choose your room\"",
+      "keyword": "Then",
+      "kind": "assertion",
+      "fromStepSet": "Search for a two-night stay",
+      "actions": [
+        {
+          "action": "expectVisible",
+          "target": {
+            "role": "heading",
+            "name": "Choose your room"
+          }
+        }
+      ]
+    },
+    {
+      "gherkin": "I tick the \"Breakfast included\" filter",
+      "keyword": "When",
+      "kind": "action",
+      "actions": [
+        {
+          "action": "click",
+          "target": {
+            "fallbackSelectors": [
+              "[data-test-id=\"rooms-breakfast-checkbox\"]"
+            ]
+          },
+          "pageFingerprint": "sha256:8fd176e4a79410f2d5384930a204414b2b1deb43d5a64eb326e5cf7952779f86"
+        }
+      ]
+    },
+    {
+      "gherkin": "I should see \"3 rooms match your stay\"",
+      "keyword": "Then",
+      "kind": "assertion",
+      "actions": [
+        {
+          "action": "expectText",
+          "target": {
+            "fallbackSelectors": [
+              "main p:has-text(\"match your stay\")"
+            ]
+          },
+          "value": "3 rooms match your stay"
+        }
+      ]
+    },
+    {
+      "gherkin": "I should not see the room \"Rooftop Loft\"",
+      "keyword": "And",
+      "kind": "assertion",
+      "actions": [
+        {
+          "action": "expectNotVisible",
+          "target": {
+            "role": "heading",
+            "name": "Rooftop Loft"
+          }
+        }
+      ]
+    }
+  ]
+}
