@@ -62,11 +62,28 @@ records each scenario once; later runs replay at zero tokens.
   violations` (or `the "Payment" dialog ...`, or `... no critical or
   serious accessibility violations`) is checked by Saffron itself, in
   those words only, under a `Then` of a browser scenario (never in a
-  `Fixture:`). `saffron run --a11y` checks every page on the way and
-  changes no result; `npx saffron a11y` lists what it found. Fix what it
+  `Fixture:`). Write it in a scenario of its own, tagged
+  `@accessibility-test`, never into a functional one. `saffron run` runs
+  both. `saffron run --a11y` checks every page on the way too, and what
+  it finds there turns no test red unless `accessibility.failTests` is
+  `"always"`; `npx saffron a11y` lists what it found. Fix what it
   names. Accepting a problem (`saffron a11y accept`) and
-  `accessibility.failTests` are for a person to decide, never to make a
-  run pass.
+  `accessibility.failTests` are for a person to decide: neither is a way
+  to make a run pass.
+- Keyboard focus: `Then the "Email" field should have keyboard focus`
+  (or button, link, checkbox for a switch too, tab, list) after a step that
+  moves it, in those words, under a `Then` of any browser scenario, with the
+  tags your other tests have. To hold an order, press Tab and check the focus, step
+  by step.
+- What a screen reader reads: `Then the page should have a button with the accessible
+  name "Close"`, `the "Email" field should have the accessible description "..."` or
+  `the "Email" field should have the accessible error message "..."`, in those words and
+  with the whole text, under a `Then` of any browser scenario. When one is red, fix the
+  app, not the step.
+- The drawing of the focus order: `saffron run --no-agent --filter @accessibility-test`
+  runs the accessibility tests alone and draws in the report how Tab goes
+  through their pages, for a person to judge. Saffron presses Tab in the app
+  there, so run it only where a person asks for the drawing.
 - Native apps (preview): scenarios tagged `@mobile` run on an iOS
   simulator, an Android emulator, an Android phone, an iPhone, or a device cloud's real device
   (`mobile` in `saffron.config.json`; a cloud's credentials only in the environment);
@@ -102,7 +119,7 @@ records each scenario once; later runs replay at zero tokens.
   column (`When I choose the <plan> plan`, never `When I choose the
   recommended plan` when the row decides it). Recording refuses a click,
   tap, drag, switch, checkbox, radio button or option picked by a row's value
-  no step so far names.
+  no step so far names. A `Then` about the row's plan names it too.
 - Run a subset with `--filter "@smoke and not @wip"`: the operators are
   the words `and`, `or` and `not`.
 

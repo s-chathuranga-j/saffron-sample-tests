@@ -7,6 +7,6 @@
     "test": "saffron run --no-agent --strict"
   },
   "devDependencies": {
-    "saffron-ai": "^1.8.8"
+    "saffron-ai": "^1.8.9"
   }
 }
