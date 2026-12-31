@@ -16,14 +16,6 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - name: Use the trial build of Saffron   # until the next release is on npm
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BUILD_KEY: ${{ secrets.TRIAL_BUILD_KEY }}
-        run: |
-          gh release download trial-build --pattern build.enc --dir "$RUNNER_TEMP"
-          openssl enc -d -aes-256-cbc -pbkdf2 -in "$RUNNER_TEMP/build.enc" -out "$RUNNER_TEMP/saffron-ai.tgz" -pass env:BUILD_KEY
-          npm install --no-save "$RUNNER_TEMP/saffron-ai.tgz"
       - run: npx playwright install chromium --with-deps
       - run: npx saffron run --no-agent --strict
       - name: Show the results
